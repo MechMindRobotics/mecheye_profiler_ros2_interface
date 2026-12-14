@@ -120,7 +120,7 @@ The following topics are provided:
 
 ### Data Acquisition
 
-#### [start_acquisition](https://github.com/MechMindRobotics/mecheye_profiler_ros2_interface/blob/master/srv/StartAcquisition.srv)
+#### [start_acquisition](srv/StartAcquisition.srv)
 
 Invoke this service to enter the laser profiler into acquisition ready status, where it can accept trigger signals for scanning.
 
@@ -130,7 +130,7 @@ Example:
   ros2 service call /start_acquisition mecheye_profiler_ros_interface/srv/StartAcquisition
   ```
 
-#### [stop_acquisition](https://github.com/MechMindRobotics/mecheye_profiler_ros2_interface/blob/master/srv/StopAcquisiiton.srv)
+#### [stop_acquisition](srv/StopAcquisition.srv)
 
 Invoke this service to exit the laser profiler from acquisition ready status to avoid accidental triggering of scanning.
 
@@ -140,7 +140,7 @@ Example:
   ros2 service call /stop_acquisition mecheye_profiler_ros_interface/srv/StopAcquisition
   ```
 
-#### [trigger_software](https://github.com/MechMindRobotics/mecheye_profiler_ros2_interface/blob/master/srv/TriggerSoftware.srv)
+#### [trigger_software](srv/TriggerSoftware.srv)
 
 Invoke this service to send a software signal to trigger data acquisition.
 
@@ -152,7 +152,7 @@ Example:
 
 ### Manage Parameter Groups
 
-#### [get_all_user_sets](https://github.com/MechMindRobotics/mecheye_profiler_ros2_interface/blob/master/srv/GetAllUserSets.srv)
+#### [get_all_user_sets](srv/GetAllUserSets.srv)
 
 Invoke this service to obtain the names of all available parameter groups.
 
@@ -162,7 +162,7 @@ Example:
   ros2 service call /get_all_user_sets mecheye_profiler_ros_interface/srv/GetAllUserSets
   ```
 
-### [get_current_user_set](https://github.com/MechMindRobotics/mecheye_profiler_ros2_interface/blob/master/srv/GetCurrentUserSet.srv)
+### [get_current_user_set](srv/GetCurrentUserSet.srv)
 
 Invoke this service to obtain the name of the currently selected parameter group.
 
@@ -172,7 +172,7 @@ Example:
   ros2 service call /get_current_user_set mecheye_profiler_ros_interface/srv/GetCurrentUserSet
   ```
 
-#### [set_current_user_set](https://github.com/MechMindRobotics/mecheye_profiler_ros2_interface/blob/master/srv/SetCurrentUserSet.srv)
+#### [set_current_user_set](srv/SetCurrentUserSet.srv)
 
 Invoke this service to select the parameter group to be used.
 
@@ -188,7 +188,7 @@ Example: Select the "123" parameter group.
 
 >Note: Parameter group names that consist of numbers only must be surrounded by single quotation marks.
 
-#### [add_user_set](https://github.com/MechMindRobotics/mecheye_profiler_ros2_interface/blob/master/srv/AddUserSet.srv)
+#### [add_user_set](srv/AddUserSet.srv)
 
 Invoke this service to add a parameter group. The newly added parameter group is automatically selected as the current parameter group.
 
@@ -204,7 +204,7 @@ Example: Add a parameter group named "123".
 
 >Note: Parameter group names that consist of numbers only must be surrounded by single quotation marks.
 
-#### [delete_user_set](https://github.com/MechMindRobotics/mecheye_profiler_ros2_interface/blob/master/srv/DeleteUserSet.srv)
+#### [delete_user_set](srv/DeleteUserSet.srv)
 
 Invoke this service to delete the specified parameter group.
 
@@ -222,7 +222,7 @@ Example: Delete the parameter group named "123".
 
 ### Obtain Profiler Information
 
-#### [profiler_info](https://github.com/MechMindRobotics/mecheye_profiler_ros2_interface/blob/master/srv/ProfilerInfo.srv)
+#### [profiler_info](srv/ProfilerInfo.srv)
 
 Invoke this service to print the following information of the currently connected profiler:
 
@@ -254,7 +254,7 @@ The following data types of profiler parameters are distinguished:
 * _Enum
 * _ProfileRoi
 
-#### [get_int_parameter](https://github.com/MechMindRobotics/mecheye_profiler_ros2_interface/blob/master/srv/GetIntParameter.srv)
+#### [get_int_parameter](srv/GetIntParameter.srv)
 
 Invoke this service to obtain the value of the specified _Int-type profiler parameter.
 
@@ -268,7 +268,7 @@ Example: Obtain the value of the `ScanLineCount` parameter.
   ros2 service call /get_int_parameter mecheye_profiler_ros_interface/srv/GetIntParameter "{name: Scan2DExpectedGrayValue}"
   ```
 
-#### [set_int_parameter](https://github.com/MechMindRobotics/mecheye_profiler_ros2_interface/blob/master/srv/SetIntParameter.srv)
+#### [set_int_parameter](srv/SetIntParameter.srv)
 
 Invoke this service to set the value of the specified _Int-type profiler parameter.
 
@@ -283,7 +283,7 @@ Example: Set the value of the `ScanLineCount` parameter to 2000.
   ros2 service call /set_int_parameter mecheye_profiler_ros_interface/srv/SetIntParameter "{name: ScanLineCount, value: 2000}"
   ```
 
-#### [get_float_parameter](https://github.com/MechMindRobotics/mecheye_profiler_ros2_interface/blob/master/srv/GetFloatParameter.srv)
+#### [get_float_parameter](srv/GetFloatParameter.srv)
 
 Invoke this service to obtain the value of the specified _Float-type profiler parameter.
 
@@ -297,7 +297,7 @@ Example: Obtain the value of the `SoftwareTriggerRate` parameter.
   ros2 service call /get_float_parameter mecheye_profiler_ros_interface/srv/GetFloatParameter "{name: SoftwareTriggerRate}"
   ```
 
-#### [set_float_parameter](https://github.com/MechMindRobotics/mecheye_profiler_ros2_interface/blob/master/srv/SetFloatParameter.srv)
+#### [set_float_parameter](srv/SetFloatParameter.srv)
 
 Invoke this service to set the value of the specified _Float-type profiler parameter.
 
@@ -312,7 +312,7 @@ Example: Set the value of the `SoftwareTriggerRate` parameter to 40.1.
   ros2 service call /set_float_parameter mecheye_profiler_ros_interface/srv/SetFloatParameter "{name: SoftwareTriggerRate, value: 40.1}"
   ```
 
-#### [get_bool_parameter](https://github.com/MechMindRobotics/mecheye_profiler_ros2_interface/blob/master/srv/GetBoolParameter.srv)
+#### [get_bool_parameter](srv/GetBoolParameter.srv)
 
 Invoke this service to obtain the value of the specified _Bool-type profiler parameter.
 
@@ -326,7 +326,7 @@ Example: Obtain the value of the `EnableZAxisAlignment` parameter.
   ros2 service call /get_bool_parameter mecheye_profiler_ros_interface/srv/GetBoolParameter"{name: EnableZAxisAlignment}"
   ```
 
-#### [set_bool_parameter](https://github.com/MechMindRobotics/mecheye_profiler_ros2_interface/blob/master/srv/SetBoolParameter.srv)
+#### [set_bool_parameter](srv/SetBoolParameter.srv)
 
 Invoke this service to set the value of the specified _Bool-type profiler parameter.
 
@@ -341,7 +341,7 @@ Example: Set the value of the `EnableZAxisAlignment` parameter to `True`.
   ros2 service call /set_bool_parameter mecheye_profiler_ros_interface/srv/SetBoolParameter "{name: EnableZAxisAlignment, value: True}"
   ```
 
-#### [get_enum_parameter](https://github.com/MechMindRobotics/mecheye_profiler_ros2_interface/blob/master/srv/GetEnumParameter.srv)
+#### [get_enum_parameter](srv/GetEnumParameter.srv)
 
 Invoke this service to obtain the value of the specified _Enum-type profiler parameter.
 
@@ -355,7 +355,7 @@ Example: Obtain the value of the `DataAcquisitionTriggerSource` parameter.
   ros2 service call /get_enum_parameter mecheye_profiler_ros_interface/srv/GetEnumParameter "{name: DataAcquisitionTriggerSource}"
   ```
 
-#### [set_enum_parameter](https://github.com/MechMindRobotics/mecheye_profiler_ros2_interface/blob/master/srv/SetEnumParameter.srv)
+#### [set_enum_parameter](srv/SetEnumParameter.srv)
 
 Invoke this service to set the value of the specified _Enum-type profiler parameter.
 
@@ -370,7 +370,7 @@ Example: Set the value of the `DataAcquisitionTriggerSource` parameter to `Softw
   ros2 service call /set_enum_parameter mecheye_profiler_ros_interface/srv/SetEnumParameter "{name: Scan2DExposureMode, value: Software}"
   ```
 
-#### [get_profile_roi_parameter](https://github.com/MechMindRobotics/mecheye_profiler_ros2_interface/blob/master/srv/GetProfileROIParameter.srv)
+#### [get_profile_roi_parameter](srv/GetProfileROIParameter.srv)
 
 Invoke this service to obtain the value of the specified _ProfileRoi-type profiler parameter.
 
@@ -384,7 +384,7 @@ Example: Obtain the value of the `ROI` parameter.
   ros2 service call /get_profile_roi_parameter mecheye_profiler_ros_interface/srv/GetProfileROIParameter "{name: ROI}"
   ```
 
-#### [set_profile_roi_parameter](https://github.com/MechMindRobotics/mecheye_profiler_ros2_interface/blob/master/srv/SetProfileROIParameter.srv)
+#### [set_profile_roi_parameter](srv/SetProfileROIParameter.srv)
 
 Invoke this service to set the value of the specified _ProfileRoi-type profiler parameter.
 
